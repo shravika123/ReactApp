@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 export const BrandsStep = React.memo((props) => {
-  const { data, handleFieldChange } = props;
+  const { data, handleFieldChange, handleAppendChange } = props;
 
   return (
     <div>
@@ -15,10 +15,17 @@ export const BrandsStep = React.memo((props) => {
           value={data.brandInstance}
           onChange={(e) => handleFieldChange("brandInstance", e.target.value)}
         />
-        <button>Add</button>
+        <button
+          onClick={() => {
+            handleAppendChange("brands", data.brandInstance);
+            handleFieldChange("brandInstance", "");
+          }}
+        >
+          Add
+        </button>
       </div>
       {data.brands.map((each) => (
-        <chip className="chip">Hi</chip>
+        <chip className="chip">{each}</chip>
       ))}
     </div>
   );
